@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-aventura-entre-zonas",
+  "version": "1.0.0",
+  "description": "Antigravity: Aventura Entre Zonas - Juego Roguelite Web",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server ./ -p 3000"
+  },
+  "keywords": [
+    "antigravity",
+    "roguelite",
+    "game",
+    "vanilla-js"
+  ],
+  "author": "Antigravity Dev Team",
+  "license": "MIT"
+}

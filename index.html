@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Entre Zonas</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-default">
+
+    <!-- CONTENEDOR PRINCIPAL DEL JUEGO -->
+    <div id="app-container">
+
+        <!-- ================= PANTALLA: 1. REGISTRO / BIENVENIDA ================= -->
+        <section id="screen-register" class="screen">
+            <div class="menu-decorations"></div>
+            <div class="register-card glass">
+                <h1 class="game-title title-centered">Aventura Entre Zonas</h1>
+                <p class="menu-desc">Registra tu nombre para comenzar la expedición interdimensional.</p>
+                <div class="form-group">
+                    <input type="text" id="input-player-name" maxlength="14" placeholder="Ingresa tu nombre..." autocomplete="off">
+                    <button id="btn-register-submit" class="btn btn-primary">Entrar al Campamento</button>
+                </div>
+                <span id="register-error" class="register-error hidden">Por favor ingresa un nombre válido (máx. 14 caracteres).</span>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA: 2. CAMPAMENTO BASE (MENÚ PRINCIPAL) ================= -->
+        <section id="screen-camp" class="screen">
+            <header class="menu-header">
+                <div class="title-container">
+                    <h1 class="game-title">Aventura Entre Zonas</h1>
+                    <span class="game-subtitle">Campamento Base</span>
+                </div>
+                <div class="player-profile">
+                    <span class="player-avatar">👤</span>
+                    <span id="camp-player-name" class="player-name">Viajero</span>
+                </div>
+            </header>
+
+            <div class="camp-menu-container">
+                <div class="currency-display-card glass">
+                    <span class="currency-title">Monedas Permanentes</span>
+                    <div class="currency-amount">
+                        <span id="camp-permanent-coins" class="currency-value">0</span>
+                        <span class="coin-icon">✨</span>
+                    </div>
+                </div>
+
+                <div class="camp-menu-buttons">
+                    <button id="btn-goto-modes" class="btn btn-action menu-nav-btn">
+                        <span class="btn-icon">🚀</span> Nueva Expedición
+                    </button>
+                    <button id="btn-goto-upgrades" class="btn btn-secondary menu-nav-btn">
+                        <span class="btn-icon">🛠️</span> Mejoras de Campamento
+                    </button>
+                    <button id="btn-goto-leaderboard" class="btn btn-secondary menu-nav-btn">
+                        <span class="btn-icon">🏆</span> Ver Clasificaciones
+                    </button>
+                    <button id="btn-change-name" class="btn btn-secondary btn-small rename-btn">
+                        ⚙️ Cambiar Nombre
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA: 3. MODOS DE JUEGO ================= -->
+        <section id="screen-modes" class="screen">
+            <div class="modes-container">
+                <h2 class="screen-title">Modos de Expedición</h2>
+                <p class="screen-subtitle">Selecciona el tipo de misión interdimensional</p>
+
+                <div class="modes-grid">
+                    <!-- MODO CLÁSICO -->
+                    <div class="mode-card glass active-mode" id="mode-card-classic">
+                        <div class="mode-icon">🗺️</div>
+                        <h3>Modo Clásico</h3>
+                        <p>Recorre las 3 zonas (Bosque, Cavernas y Volcán) de 100 casillas cada una. Supera peligros y derrota al Némesis final.</p>
+                        <span class="mode-status">Disponible</span>
+                    </div>
+                    <!-- JUEGO COMPLETO -->
+                    <div class="mode-card glass active-mode" id="mode-card-full">
+                        <div class="mode-icon">🌌</div>
+                        <h3>Juego Completo</h3>
+                        <p>La expedición definitiva. Atraviesa las 5 zonas (hasta la Singularidad) con el Sistema de Equipamiento activo.</p>
+                        <span class="mode-status">Disponible</span>
+                    </div>
+                    <!-- MODO INFINITO -->
+                    <div class="mode-card glass active-mode" id="mode-card-infinite">
+                        <div class="mode-icon">🌀</div>
+                        <h3>Modo Infinito</h3>
+                        <p>Avanza infinitamente contra enemigos con dificultad escalable. ¿Hasta qué casilla lograrás sobrevivir?</p>
+                        <span class="mode-status">Disponible</span>
+                    </div>
+                </div>
+
+                <footer class="screen-footer">
+                    <button id="btn-modes-back" class="btn btn-secondary">
+                        ⬅️ Volver al Campamento
+                    </button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA: 4. MEJORAS DE CAMPAMENTO (TIENDA) ================= -->
+        <section id="screen-upgrades" class="screen">
+            <header class="screen-header-back">
+                <button id="btn-upgrades-back" class="btn btn-secondary btn-small">⬅️ Volver</button>
+                <div class="screen-header-title">
+                    <h2>Tienda y Mejoras de Campamento</h2>
+                    <p>Invierte tus monedas permanentes en buffs pasivos y reclutamiento.</p>
+                </div>
+                <div class="camp-currency-shop">
+                    <span class="currency-label-shop">Tus Monedas:</span>
+                    <span id="shop-permanent-coins" class="currency-value">0</span> ✨
+                </div>
+            </header>
+
+            <div class="shop-tabs-container">
+                <!-- MEJORAS DE HÉROE -->
+                <div class="shop-panel glass">
+                    <h3>🛠️ Mejoras Pasivas Globales</h3>
+                    <div class="upgrades-list" id="upgrades-list">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- CLASES DE HÉROES -->
+                <div class="shop-panel glass">
+                    <h3>👥 Reclutamiento de Héroes</h3>
+                    <div class="classes-list" id="classes-list">
+                        <!-- Generado por JS -->
+                    </div>
+                    <div class="selected-class-details" id="selected-class-details">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA: 5. CLASIFICACIONES ================= -->
+        <section id="screen-leaderboard" class="screen">
+            <div class="leaderboard-container glass">
+                <h2 class="screen-title">🏆 Sala de Honor 🏆</h2>
+                <p class="screen-subtitle">Los mejores expedicionarios que cruzaron las zonas</p>
+
+                <!-- Cuenta regresiva de reinicio semanal -->
+                <div id="leaderboard-timer" class="leaderboard-timer">Reinicio en: ...</div>
+
+                <!-- Pestañas de Modos de Juego -->
+                <div class="leaderboard-tabs">
+                    <button class="leaderboard-tab-btn active" data-mode="classic">Clásico</button>
+                    <button class="leaderboard-tab-btn" data-mode="full">Juego Completo</button>
+                    <button class="leaderboard-tab-btn" data-mode="infinite">Infinito</button>
+                </div>
+
+                <div class="leaderboard-table-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Explorador</th>
+                                <th>Puntuación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Generado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer class="screen-footer">
+                    <button id="btn-leaderboard-back" class="btn btn-secondary">
+                        ⬅️ Volver al Campamento
+                    </button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA: 6. SELECCIÓN DE HÉROE ================= -->
+        <section id="screen-hero-select" class="screen">
+            <div class="hero-select-container">
+                <h2 class="screen-title">Selección de Héroe</h2>
+                <p class="screen-subtitle">Elige tu clase para iniciar la expedición en la anomalía</p>
+
+                <div class="hero-select-grid" id="hero-select-grid">
+                    <!-- Generado por JS (Solo las clases desbloqueadas se pueden elegir) -->
+                </div>
+
+                <div class="selected-hero-details-container glass" id="selected-hero-details-container">
+                    <!-- Detalles del héroe y botón de iniciar run. Generado por JS. -->
+                </div>
+
+                <footer class="screen-footer">
+                    <button id="btn-hero-select-back" class="btn btn-secondary">
+                        ⬅️ Volver
+                    </button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA: JUEGO ACTIVO (TABLERO DE NODOS) ================= -->
+        <section id="screen-game" class="screen">
+            <!-- HUD SUPERIOR -->
+            <header class="game-hud">
+                <div class="hud-item player-info">
+                    <span class="hud-class-icon" id="hud-class-icon">🛡️</span>
+                    <div>
+                        <span id="hud-class-name" class="hud-class-name">Guerrero</span>
+                        <div class="xp-bar-container" title="Experiencia (XP)">
+                            <div class="xp-bar-fill" id="hud-xp-fill" style="width: 0%"></div>
+                            <span class="xp-text" id="hud-xp-text">Nivel 1 (0/100 XP)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-stats">
+                    <div class="hud-stat hp-stat" id="hud-hp-stat">
+                        <span class="stat-icon">❤️</span>
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-fill hp-bar-fill" id="hud-hp-fill" style="width: 100%"></div>
+                            <span class="stat-value" id="hud-hp-text">100/100 HP</span>
+                        </div>
+                    </div>
+
+                    <div class="hud-stat-box gold-box">
+                        <span class="stat-icon">🪙</span>
+                        <span id="hud-gold">0</span> <span class="stat-lbl">Oro</span>
+                    </div>
+
+                    <div class="hud-stat-box level-box" id="hud-level-indicator">
+                        <span id="hud-zone-name">Nivel 1: Bosque</span>
+                    </div>
+
+                    <div class="hud-stat-box node-box">
+                        <span class="stat-icon">📍</span>
+                        <span>Nodo: </span><strong id="hud-current-node">1</strong>/100
+                    </div>
+                </div>
+
+                <div class="hud-controls">
+                    <button id="btn-return-camp" class="btn btn-secondary btn-small">Abandonar Run</button>
+                </div>
+            </header>
+
+            <!-- VIEWPORT DEL MAPA DE NODOS -->
+            <div id="map-viewport" class="map-viewport">
+                <div id="map-container" class="map-container">
+                    <!-- SVG para dibujar las conexiones serpenteantes de los 100 nodos -->
+                    <svg id="map-svg" class="map-svg"></svg>
+                    <!-- Los nodos HTML se inyectarán de forma absoluta aquí -->
+                    <div id="nodes-layer" class="nodes-layer"></div>
+                    <!-- Ficha del Jugador -->
+                    <div id="player-token" class="player-token">
+                        <span class="token-inner">👤</span>
+                        <div class="pulse-ring"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL INFERIOR: ACCIONES Y BITÁCORA -->
+            <footer class="game-controls-panel">
+                <!-- COLUMNA 1: MEJORAS ACTIVAS (BUILD) -->
+                <div class="inventory-section">
+                    <!-- CONTENEDOR DE EQUIPAMIENTO COMPLETO (HABILITADO EN MODO FULL) -->
+                    <div class="equipped-panel" id="equipped-panel" style="display: none; margin-bottom: 0.5rem;">
+                        <h4 style="margin-bottom: 0.25rem;">Equipamiento</h4>
+                        <div class="equipment-slots-row" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <!-- Ranura de Arma -->
+                            <div class="equip-slot glass" id="equip-slot-weapon" style="flex: 1; padding: 0.5rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border-color); font-size: 0.75rem;">
+                                <span class="slot-icon" style="font-size: 1.25rem;">⚔️</span>
+                                <div style="display: flex; flex-direction: column; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    <strong class="slot-name" id="weapon-slot-name" style="color: var(--text-muted);">Sin Arma</strong>
+                                    <span class="slot-stats" id="weapon-slot-stats" style="font-size: 0.65rem; color: var(--text-secondary);">-</span>
+                                </div>
+                            </div>
+                            <!-- Ranura de Armadura -->
+                            <div class="equip-slot glass" id="equip-slot-armor" style="flex: 1; padding: 0.5rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border-color); font-size: 0.75rem;">
+                                <span class="slot-icon" style="font-size: 1.25rem;">🛡️</span>
+                                <div style="display: flex; flex-direction: column; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    <strong class="slot-name" id="armor-slot-name" style="color: var(--text-muted);">Sin Armadura</strong>
+                                    <span class="slot-stats" id="armor-slot-stats" style="font-size: 0.65rem; color: var(--text-secondary);">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4>Mejoras Activas (Build)</h4>
+                    <div class="active-cards-grid" id="active-cards-list">
+                        <span class="no-cards-msg">No tienes mejoras activas. ¡Sube de nivel para elegir cartas!</span>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 2: BITÁCORA DE VIAJE -->
+                <div class="log-panel">
+                    <h3>Bitácora de Viaje</h3>
+                    <div id="game-log" class="game-log">
+                        <div class="log-entry system">¡La aventura en el Bosque Sagrado ha comenzado! Tira el dado para avanzar.</div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 3: DADOS Y ACCIÓN DE TIRAR -->
+                <div class="dice-section">
+                    <div class="dice-container-wrapper">
+                        <div class="dice-visual" id="dice-visual">?</div>
+                    </div>
+                    <button id="btn-roll-dice" class="btn btn-action">
+                        <span class="btn-icon">🎲</span> Tirar Dado (1d6)
+                    </button>
+                </div>
+            </footer>
+        </section>
+
+    </div> <!-- FIN APP CONTAINER -->
+
+    <!-- ========================================================================= -->
+    <!--                                  MODALES                                  -->
+    <!-- ========================================================================= -->
+
+    <!-- 1. MODAL DE COMBATE -->
+    <div id="modal-combat" class="modal-overlay">
+        <div class="modal-content combat-content glass">
+            <div class="combat-header">
+                <h2>⚔️ ¡Encuentro Enemigo!</h2>
+                <div id="combat-zone-badge" class="zone-badge">Zona 1: Bosque</div>
+            </div>
+
+            <div class="combat-arena">
+                <!-- Panel Jugador -->
+                <div class="arena-panel player-panel">
+                    <div class="character-sprite" id="combat-player-sprite">👤</div>
+                    <h3 id="combat-player-name">Guerrero</h3>
+                    <div class="stat-bar-container hp-large">
+                        <div class="stat-bar-fill hp-bar-fill" id="combat-player-hp-fill" style="width: 100%"></div>
+                        <span class="stat-value" id="combat-player-hp-text">100/100 HP</span>
+                    </div>
+                    <div class="combat-stats-grid">
+                        <div>⚔️ Daño: <span id="combat-player-atk">10</span></div>
+                        <div>🛡️ Def: <span id="combat-player-def">5</span></div>
+                        <div>⚡ Crítico: <span id="combat-player-crit">0%</span></div>
+                        <div>💨 Evasión: <span id="combat-player-eva">0%</span></div>
+                        <div>🍀 Suerte: <span id="combat-player-lck">0%</span></div>
+                    </div>
+                </div>
+
+                <!-- Centro: Log y Versus -->
+                <div class="arena-versus">
+                    <div class="vs-badge">VS</div>
+                    <div id="combat-log" class="combat-log-container">
+                        <div>Comienza el combate...</div>
+                    </div>
+                </div>
+
+                <!-- Panel Enemigo -->
+                <div class="arena-panel enemy-panel">
+                    <div class="character-sprite enemy-sprite" id="combat-enemy-sprite">👿</div>
+                    <h3 id="combat-enemy-name">Limo de Bosque</h3>
+                    <div class="stat-bar-container hp-large">
+                        <div class="stat-bar-fill hp-bar-fill" id="combat-enemy-hp-fill" style="width: 100%"></div>
+                        <span class="stat-value" id="combat-enemy-hp-text">40/40 HP</span>
+                    </div>
+                    <div class="enemy-intent" id="combat-enemy-intent">
+                        <span class="intent-icon">💥</span> Planea: Atacar (12 daño)
+                    </div>
+                </div>
+            </div>
+
+            <div class="combat-actions">
+                <button id="btn-combat-attack" class="btn btn-action btn-combat">💥 Atacar</button>
+                <button id="btn-combat-defend" class="btn btn-action btn-combat">🛡️ Defenderse</button>
+                <button id="btn-combat-potion" class="btn btn-action btn-combat">🧪 Poción de Salud (<span id="combat-potion-count">0</span>)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MODAL DE DRAFTING (SUBIDA DE NIVEL) -->
+    <div id="modal-draft" class="modal-overlay">
+        <div class="modal-content draft-content glass">
+            <div class="draft-header">
+                <h2>⭐ ¡Subida de Nivel! ⭐</h2>
+                <p>Elige una carta para mejorar tu build en esta partida:</p>
+            </div>
+            <div class="draft-cards-container" id="draft-cards-container">
+                <!-- 3 Tarjetas generadas dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL DE EVENTO -->
+    <div id="modal-event" class="modal-overlay">
+        <div class="modal-content event-content glass">
+            <div class="event-icon" id="event-icon">❓</div>
+            <h2 id="event-title">Anomalía del Vacío</h2>
+            <div class="event-description" id="event-description">
+                Te encuentras con un altar misterioso cubierto de líquenes brillantes. Susurra secretos de poder a cambio de vitalidad.
+            </div>
+            <div class="event-choices" id="event-choices">
+                <!-- Opciones generadas por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL DE TIENDA -->
+    <div id="modal-shop" class="modal-overlay">
+        <div class="modal-content shop-content glass">
+            <div class="shop-header">
+                <h2>🛒 Mercader de Zona</h2>
+                <div class="shop-currency">
+                    <span>Tu Oro: <strong id="shop-player-gold">0</strong> 🪙</span>
+                </div>
+            </div>
+            <p class="shop-welcome">"Tengo suministros valiosos si tienes las monedas, viajero..."</p>
+            
+            <div class="shop-items-grid" id="shop-items-grid">
+                <!-- Artículos de la tienda generados por JS -->
+            </div>
+
+            <div class="shop-footer">
+                <button id="btn-close-shop" class="btn btn-primary">Salir de la Tienda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MODAL DE FIN DE PARTIDA (GAMEOVER / VICTORIA) -->
+    <div id="modal-gameover" class="modal-overlay">
+        <div class="modal-content gameover-content glass">
+            <div id="gameover-title-icon" class="gameover-icon">💀</div>
+            <h2 id="gameover-title">Partida Terminada</h2>
+            <p id="gameover-summary">Has perecido en el intento...</p>
+            
+            <div class="stats-summary-card">
+                <h3>Resumen de la Aventura</h3>
+                <div class="summary-grid">
+                    <div>Nivel alcanzado:</div> <strong id="summary-run-zone">Nivel 1 (Bosque)</strong>
+                    <div>Casilla máxima:</div> <strong id="summary-run-node">Casilla 15</strong>
+                    <div>Enemigos derrotados:</div> <strong id="summary-run-kills">0</strong>
+                    <div>Monedas conseguidas:</div> <strong id="summary-run-coins">0</strong>
+                </div>
+            </div>
+
+            <div class="reward-info">
+                <span class="reward-icon">✨</span>
+                <div>
+                    <h4>Monedas Permanentes Ganadas</h4>
+                    <p>Has recibido <strong id="summary-permanent-earned">0</strong> monedas para gastar en el Campamento.</p>
+                </div>
+            </div>
+
+            <button id="btn-gameover-exit" class="btn btn-primary btn-large">Volver al Campamento</button>
+        </div>
+    </div>
+
+    <!-- 6. MODAL SELECCIÓN ARMA INICIAL -->
+    <div id="modal-starter-weapon" class="modal-overlay">
+        <div class="modal-content glass" style="max-width: 500px; text-align: center; display: flex; flex-direction: column; gap: 1.5rem; padding: 2.5rem 2rem;">
+            <h2>⚔️ Elige tu Arma Inicial ⚔️</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Para comenzar el viaje en Juego Completo, debes seleccionar un arma compatible con tu rol:</p>
+            <div id="starter-weapons-container" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <!-- Opciones dinámicas generadas por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. MODAL BOTÍN DE EQUIPAMIENTO -->
+    <div id="modal-loot-equip" class="modal-overlay">
+        <div class="modal-content glass" style="max-width: 520px; display: flex; flex-direction: column; gap: 1.5rem; padding: 2.5rem 2rem;">
+            <h2 id="loot-title" style="text-align: center;">🎁 ¡Has encontrado un objeto!</h2>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-top: -0.75rem;">Compara el objeto encontrado con tu equipamiento actual:</p>
+            
+            <div class="comparison-flex" style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                <!-- Actual -->
+                <div class="equip-compare-card glass" style="flex: 1; padding: 1rem; border-radius: 12px; display: flex; flex-direction: column; gap: 0.5rem; text-align: center;">
+                    <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Equipado actualmente</span>
+                    <span class="compare-icon" id="loot-current-icon" style="font-size: 2.5rem;">❌</span>
+                    <strong id="loot-current-name" style="font-size: 0.95rem; color: var(--text-secondary);">Vacío</strong>
+                    <span id="loot-current-desc" style="font-size: 0.8rem; color: var(--text-secondary); min-height: 24px;">-</span>
+                </div>
+                
+                <!-- Verso / Flecha -->
+                <div style="display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--theme-color);">➡️</div>
+                
+                <!-- Encontrado -->
+                <div class="equip-compare-card glass" id="loot-new-card" style="flex: 1; padding: 1rem; border-radius: 12px; display: flex; flex-direction: column; gap: 0.5rem; text-align: center; border: 1px solid var(--theme-color);">
+                    <span style="font-size: 0.75rem; color: #60a5fa; text-transform: uppercase; font-weight: 600;">Encontrado</span>
+                    <span class="compare-icon" id="loot-new-icon" style="font-size: 2.5rem;">⚔️</span>
+                    <strong id="loot-new-name" style="font-size: 0.95rem; color: #ffffff;">Espada Corta</strong>
+                    <span id="loot-new-desc" style="font-size: 0.8rem; color: #6ee7b7; min-height: 24px;">+2 Daño</span>
+                </div>
+            </div>
+            
+            <p style="color: #ef4444; font-size: 0.8rem; text-align: center; font-weight: 600;">⚠️ Nota: Al equipar el nuevo objeto, el anterior desaparecerá permanentemente.</p>
+            
+            <div style="display: flex; gap: 1rem; width: 100%;">
+                <button id="btn-loot-equip" class="btn btn-action" style="flex: 1; padding: 0.75rem;">✔️ Equipar Objeto</button>
+                <button id="btn-loot-discard" class="btn btn-secondary" style="flex: 1; padding: 0.75rem;">❌ Descartar Objeto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script del Juego -->
+    <script src="game.js"></script>
+</body>
+</html>
